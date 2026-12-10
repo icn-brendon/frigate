@@ -27,7 +27,7 @@ import SaveExportOverlay from "./SaveExportOverlay";
 import { isMobile } from "react-device-detect";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { StartExportResponse } from "@/types/export";
+import { ExportQuality, StartExportResponse } from "@/types/export";
 import { ShareTimestampContent } from "./ShareTimestampDialog";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { cn } from "@/lib/utils";
@@ -144,6 +144,7 @@ export default function MobileReviewSettingsDrawer({
   );
   const [singleNewCaseName, setSingleNewCaseName] = useState("");
   const [singleNewCaseDescription, setSingleNewCaseDescription] = useState("");
+  const [quality, setQuality] = useState<ExportQuality>("auto");
   const [batchCaseSelection, setBatchCaseSelection] = useState("new");
   const [newCaseName, setNewCaseName] = useState("");
   const [newCaseDescription, setNewCaseDescription] = useState("");
@@ -210,6 +211,7 @@ export default function MobileReviewSettingsDrawer({
           source: "recordings",
           name,
           export_case_id: exportCaseId,
+          quality,
         },
       );
 
@@ -231,6 +233,7 @@ export default function MobileReviewSettingsDrawer({
       setSelectedCaseId(undefined);
       setSingleNewCaseName("");
       setSingleNewCaseDescription("");
+      setQuality("auto");
       setBatchCaseSelection("new");
       setNewCaseName("");
       setNewCaseDescription("");
@@ -262,6 +265,7 @@ export default function MobileReviewSettingsDrawer({
     camera,
     isStartingExport,
     name,
+    quality,
     range,
     selectedCaseId,
     singleNewCaseDescription,
@@ -460,6 +464,7 @@ export default function MobileReviewSettingsDrawer({
         selectedCaseId={selectedCaseId}
         singleNewCaseName={singleNewCaseName}
         singleNewCaseDescription={singleNewCaseDescription}
+        quality={quality}
         batchCaseSelection={batchCaseSelection}
         newCaseName={newCaseName}
         newCaseDescription={newCaseDescription}
@@ -471,6 +476,7 @@ export default function MobileReviewSettingsDrawer({
         setSelectedCaseId={setSelectedCaseId}
         setSingleNewCaseName={setSingleNewCaseName}
         setSingleNewCaseDescription={setSingleNewCaseDescription}
+        setQuality={setQuality}
         setBatchCaseSelection={setBatchCaseSelection}
         setNewCaseName={setNewCaseName}
         setNewCaseDescription={setNewCaseDescription}
@@ -489,6 +495,7 @@ export default function MobileReviewSettingsDrawer({
           setSelectedCaseId(undefined);
           setSingleNewCaseName("");
           setSingleNewCaseDescription("");
+          setQuality("auto");
           setBatchCaseSelection("new");
           setNewCaseName("");
           setNewCaseDescription("");

@@ -73,6 +73,7 @@ from frigate.record.export import (
     DEFAULT_TIME_LAPSE_FFMPEG_ARGS,
     DEFAULT_TIME_LAPSE_FFMPEG_INPUT_ARGS,
     ChaptersEnum,
+    ExportQualityEnum,
     PlaybackSourceEnum,
     validate_ffmpeg_args,
 )
@@ -273,6 +274,7 @@ def _build_export_job(
     ffmpeg_input_args: str | None = None,
     ffmpeg_output_args: str | None = None,
     cpu_fallback: bool = False,
+    quality: ExportQualityEnum = ExportQualityEnum.auto,
     chapters: ChaptersEnum | None = None,
 ) -> ExportJob:
     return ExportJob(
@@ -287,6 +289,7 @@ def _build_export_job(
         ffmpeg_input_args=ffmpeg_input_args,
         ffmpeg_output_args=ffmpeg_output_args,
         cpu_fallback=cpu_fallback,
+        quality=quality.value,
         chapters=chapters,
     )
 
@@ -764,6 +767,7 @@ def export_recordings_batch(
             sanitized_images[index],
             PlaybackSourceEnum.recordings,
             export_case_id,
+            quality=item.quality,
             chapters=request.app.frigate_config.cameras[
                 item.camera
             ].record.export.chapters,
@@ -891,6 +895,7 @@ def export_recording(
         existing_image,
         playback_source,
         export_case_id,
+        quality=body.quality,
         chapters=chapters,
     )
     try:
@@ -1045,6 +1050,7 @@ def export_recording_custom(
         ffmpeg_input_args,
         ffmpeg_output_args,
         cpu_fallback,
+        quality=body.quality,
     )
     try:
         start_export_job(request.app.frigate_config, export_job)

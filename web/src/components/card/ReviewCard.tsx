@@ -86,6 +86,7 @@ export default function ReviewCard({
         `export/${event.camera}/start/${event.start_time - REVIEW_PADDING}/end/${endTime}`,
         {
           playback: "realtime",
+          quality: "auto",
           ...(genAiTitle ? { name: genAiTitle } : {}),
         },
       )

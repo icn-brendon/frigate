@@ -3,6 +3,7 @@ from pydantic.json_schema import SkipJsonSchema
 
 from frigate.record.export import (
     ChaptersEnum,
+    ExportQualityEnum,
     PlaybackSourceEnum,
 )
 
@@ -18,6 +19,11 @@ class ExportRecordingsBody(BaseModel):
         title="Export case ID",
         max_length=30,
         description="ID of the export case to assign this export to",
+    )
+    quality: ExportQualityEnum = Field(
+        default=ExportQualityEnum.auto,
+        title="Stream quality",
+        description="Recording stream quality to export: auto prefers HD (main) footage when it covers the range, falling back to sub.",
     )
     chapters: ChaptersEnum | None = Field(
         default=None,
@@ -40,6 +46,11 @@ class ExportRecordingsCustomBody(BaseModel):
         title="Export case ID",
         max_length=30,
         description="ID of the export case to assign this export to",
+    )
+    quality: ExportQualityEnum = Field(
+        default=ExportQualityEnum.auto,
+        title="Stream quality",
+        description="Recording stream quality to export: auto prefers HD (main) footage when it covers the range, falling back to sub.",
     )
     ffmpeg_input_args: str | None = Field(
         default=None,

@@ -993,6 +993,12 @@ class FrigateConfig(FrigateBaseModel):
             if not camera_config.live.streams:
                 camera_config.live.streams = {name: name}
 
+            # Note: the HD/SD live toggle is driven entirely by the UI. The UI
+            # inspects `camera.ffmpeg.inputs` for a `record_events` role to
+            # decide whether to show the toggle, and go2rtc's create_config.py
+            # auto-registers a `<camera>_main` stream. No config mutation is
+            # needed here.
+
             # generate the ffmpeg commands
             camera_config.create_ffmpeg_cmds()
             self.cameras[name] = camera_config
