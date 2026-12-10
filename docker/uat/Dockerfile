@@ -9,7 +9,7 @@
 # match the Python API responses.
 
 # Global ARG must be before any FROM to be visible in FROM directives
-ARG BASE_IMAGE=ghcr.io/blakeblackshear/frigate:0.18.2-rocm@sha256:d659f0967627e7bd0b29c96bc396e436ce041aa40bf19e213f02bdade6092a83
+ARG BASE_IMAGE=ghcr.io/blakeblackshear/frigate:0.18.4-rocm@sha256:4d27164e60fbef78a76911f72bfdaf16ab1ecddf124a9651aa8c5bf99842a9fc
 
 # ---------------------------------------------------------------------------
 # Stage 1: build the web frontend (discarded after COPY)
